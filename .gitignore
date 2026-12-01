@@ -1,0 +1,6 @@
+data/
+datos_externos/
+salidas/
+figures/
+__pycache__/
+*.pyc
