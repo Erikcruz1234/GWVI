@@ -1,8 +1,8 @@
 # GWVI — Glacier Water Vulnerability Index for Peruvian river basins
 
-Code accompanying the manuscript *"Uncertainty-aware prioritization of glacier-related water risk in Peruvian river basins: a composite indicator with external validation and 2050 projections"* (under review).
+Code accompanying the manuscript *"Robust prioritization of river basins for adaptation to glacier retreat in Peru under methodological and climate uncertainty"*.
 
-The Glacier Water Vulnerability Index (GWVI) ranks glacier-related water risk in the 20 Peruvian hydrographic units that contain at least 1 km² of glacier ice. It follows the IPCC risk framework (hazard, exposure, sensitivity, lack of adaptive capacity), uses eight open-data indicators, literature-informed AHP weights and a non-compensatory geometric aggregation, and propagates uncertainty through 10,000 index configurations. It also tests the index against independent records (water-related social conflicts and drought emergency declarations) and projects priorities to 2050 with CMIP6-driven glacier projections (OGGM).
+The Glacier Water Vulnerability Index (GWVI) ranks glacier-related water risk in the 20 Peruvian hydrographic units that contain at least 1 km² of glacier ice. It follows the IPCC risk framework (hazard, exposure, sensitivity, lack of adaptive capacity), uses eight open-data indicators, literature-informed AHP weights and a non-compensatory geometric aggregation, and propagates uncertainty through 10,000 index configurations. Each configuration is recomputed for 2050 with CMIP6-driven glacier projections (OGGM), using a like-for-like baseline that separates climate effects from changes of indicator. The index is also compared, as an exploratory check, with independent records (water-related social conflicts and drought emergency declarations).
 
 ## Pipeline
 
@@ -13,11 +13,13 @@ The Glacier Water Vulnerability Index (GWVI) ranks glacier-related water risk in
 | `scripts/02_index_uncertainty.py` | AHP weights, GWVI, 10,000-configuration Monte Carlo, priority classes, first-order sensitivity indices | `IVHG_resultados.csv`, `sensibilidad_primer_orden.csv`, `mc_rangos.npy` |
 | `scripts/03_external_validation_data.py` | Parses Ombudsman conflict reports and Supreme Decree 116-2026-PCM; assigns them to basins | `validacion_externa.csv`, `conflictos_agua_asignados.csv` |
 | `scripts/04_cmip6_projections.py` | Basin aggregation of OGGM v1.6 CMIP6 glacier projections (5 GCMs × SSP1-2.6/SSP5-8.5) | `proyecciones_oggm_*.csv` |
-| `scripts/05_validation_and_2050.py` | Validation statistics and 2050 risk scenario | `validacion_resultados.csv`, `escenario_2050.csv` |
+| `scripts/05_validation_and_2050.py` | Comparison statistics and 2050 ranking of the reference configuration | `validacion_resultados.csv`, `escenario_2050.csv` |
 | `scripts/06_figures.py` | Manuscript figures (TIFF 600 dpi + PDF) and graphical abstract | `figures/` |
+| `scripts/07_robustness_2050.py` | Recomputes the 10,000 configurations for observed conditions, the like-for-like baseline (2000–2020) and 2050; probability of ranking in the top five | `robustez_2050.csv`, `mc_2050_rangos.npz` |
+| `scripts/08_figures_2050.py` | 2050 priorities and external-comparison figures | `figures/` |
 | `gee/*.js` | Google Earth Engine scripts that export the ERA5-Land basin series and trend rasters (alternative hydroclimate source) | CSV/GeoTIFF exported to Google Drive |
 
-Run order: `01 → 00 → 01 → 02 → 03 → 04 → 05 → 06`. The Monte Carlo uses a fixed seed (20261129), so results are reproducible.
+Run order: `01 → 00 → 01 → 02 → 03 → 04 → 05 → 06 → 07 → 08`. The Monte Carlo uses a fixed seed (20261129), so results are reproducible.
 
 ```bash
 pip install -r requirements.txt
